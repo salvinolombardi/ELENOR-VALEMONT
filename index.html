@@ -2969,6 +2969,94 @@ Niềm tin: Nấc 1/4 | Hảo cảm: Nấc 0/4`; analyze()
     })();
   </script>
 
+
+<style id="ith-blizzard-image-motion">
+  /* Chuyển động rung nhỏ, nhanh và tự nhiên; giữ nguyên hướng ảnh. */
+  #top .art {
+    image-rendering: auto;
+    will-change: transform;
+    transition: none !important;
+    transform-origin: 50% 50%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #top .art { will-change: auto; }
+  }
+</style>
+<script id="ith-blizzard-image-motion-script">
+(() => {
+  const art = document.querySelector('#top .art');
+  if (!art || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Chuyển động liên tục, mềm và đều: không đổi hướng đột ngột, không giật ngẫu nhiên.
+  let startTime = null;
+
+  function drift(now) {
+    if (startTime === null) startTime = now;
+    const t = (now - startTime) / 1000;
+
+    // Quỹ đạo nhỏ ngược chiều kim đồng hồ, kết hợp dao động mềm để tạo cảm giác bồng bềnh.
+    const orbit = t * (2 * Math.PI / 1.0);
+    const x = Math.cos(orbit) * 2.8 + Math.sin(t * 2.0) * 0.5;
+    const y = -Math.sin(orbit) * 2.4 + Math.sin(t * 2.5 + 0.7) * 0.6;
+
+    // Không xoay nội dung ảnh; scale giữ mép ảnh luôn được che kín.
+    art.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(1.10)`;
+    requestAnimationFrame(drift);
+  }
+
+  requestAnimationFrame(drift);
+})();
+</script>
+
+
+<style id="ith-responsive-floating-controls">
+  /* Keep the fixed controls in separate vertical lanes on narrow screens. */
+  @media (max-width: 520px) {
+    #ith-music-player {
+      left: calc(10px + env(safe-area-inset-left, 0px));
+      bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      gap: 6px;
+    }
+    #vault {
+      right: calc(10px + env(safe-area-inset-right, 0px));
+      bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+      gap: 5px;
+      max-width: calc(100vw - 20px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+    }
+    #vault button {
+      white-space: nowrap;
+      font-size: 11px;
+      padding: 6px 8px;
+    }
+    #snd {
+      right: calc(10px + env(safe-area-inset-right, 0px));
+      bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      font-size: 11px;
+      padding: 7px 9px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    #ith-music-player { gap: 4px; }
+    #ith-music-toggle {
+      flex-basis: 48px;
+      width: 48px;
+      height: 48px;
+    }
+    #ith-music-disc { width: 44px; height: 44px; }
+    #ith-music-disc::before { inset: 15px; }
+    #ith-music-volume-wrap { width: 78px; padding: 6px; gap: 4px; }
+    #vault { gap: 4px; }
+    #vault button { font-size: 10px; padding: 5px 6px; }
+    #snd { font-size: 10px; padding: 6px 7px; }
+  }
+
+  @media (max-width: 340px) {
+    #ith-music-volume-wrap { width: 68px; }
+    #vault button { letter-spacing: -.02em; }
+  }
+</style>
+
 </body>
 
 </html>
